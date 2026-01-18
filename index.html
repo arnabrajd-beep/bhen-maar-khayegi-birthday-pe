@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday 💖</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Segoe UI, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ffd6e8, #ffeef6, #ffd1dc);
+            color: #5a0f2e;
+            text-align: center;
+            overflow: hidden;
+        }
+        /* POPUP */
+        
+        #popup {
+            position: fixed;
+            inset: 0;
+            background: #ffd6e8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+        
+        #popup h1 {
+            font-size: 2.6rem;
+            color: #ff2f92;
+            animation: glow 1.5s infinite alternate;
+        }
+        
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 10px #ff6f91;
+            }
+            to {
+                text-shadow: 0 0 30px #ff2f92;
+            }
+        }
+        /* FLOWERS */
+        
+        .flower {
+            position: fixed;
+            top: -40px;
+            font-size: 30px;
+            animation: fall 4s linear forwards;
+            z-index: 1;
+        }
+        
+        @keyframes fall {
+            to {
+                transform: translateY(120vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        /* ENVELOPE */
+        
+        #envelopeBox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            align-items: center;
+            justify-content: center;
+            z-index: 5;
+        }
+        
+        #envelope {
+            width: 240px;
+            height: 150px;
+            background: #ff8fab;
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: bold;
+            animation: pulse 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            50% {
+                transform: scale(1.05);
+            }
+        }
+        /* CONTENT */
+        
+        #content {
+            display: none;
+            padding: 60px 20px;
+            position: relative;
+            z-index: 3;
+        }
+        
+        #text {
+            margin-top: 30px;
+            line-height: 1.8;
+            font-size: 1.05rem;
+            cursor: pointer;
+            user-select: none;
+        }
+        
+        .heart {
+            font-size: 2rem;
+            margin-top: 20px;
+            animation: beat 1.2s infinite;
+        }
+        
+        @keyframes beat {
+            50% {
+                transform: scale(1.3);
+            }
+        }
+        /* BALLOONS */
+        
+        .balloon {
+            position: fixed;
+            bottom: -80px;
+            font-size: 42px;
+            animation: floatUp linear forwards;
+            pointer-events: none;
+            z-index: 9999;
+        }
+        
+        @keyframes floatUp {
+            to {
+                transform: translateY(-130vh);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="popup">
+        <h1>HAPPY BIRTHDAY<br>pandu 🐼</h1>
+    </div>
+
+    <div id="envelopeBox">
+        <div id="envelope">Tap to Open 💌</div>
+    </div>
+
+    <div id="content">
+        <h2>Happy Birthday Isha 🎂💖</h2>
+        <p>Today is all about you ✨</p>
+        <div id="text"></div>
+        <div class="heart">❤️</div>
+    </div>
+
+    <script>
+        const popup = document.getElementById("popup");
+        const envelopeBox = document.getElementById("envelopeBox");
+        const envelope = document.getElementById("envelope");
+        const content = document.getElementById("content");
+        const text = document.getElementById("text");
+
+        /* FLOWER RAIN */
+        for (let i = 0; i < 30; i++) {
+            const f = document.createElement("div");
+            f.className = "flower";
+            f.textContent = "🌸";
+            f.style.left = Math.random() * 100 + "%";
+            f.style.animationDelay = Math.random() * 2 + "s";
+            document.body.appendChild(f);
+        }
+
+        /* SHOW ENVELOPE */
+        setTimeout(() => {
+            popup.style.display = "none";
+            envelopeBox.style.display = "flex";
+        }, 4000);
+
+        /* OPEN ENVELOPE */
+        envelope.addEventListener("pointerdown", () => {
+            envelopeBox.style.display = "none";
+            content.style.display = "block";
+            typeText();
+        });
+
+        /* TYPING */
+        const msg = `Happy Birthdayyy Isha 🐼
+Happy Birthdayyy isha 🐼
+Wish you many many returns of the day 😊✨🎉
+
+I pray to God that this new year of yours passes with lots of happiness and all your wishes are fulfilled
+You are my younger sister, chotki😁 so hmesha khus rho aur tumhe life ek aisi successful girl
+ bnana ki tumhare Mom and Dad ko tumpe garv ho 🫡
+ye pray rhega mera God se aur tumhare har sukh me na shi lekin har dukh me tumhara big brother 💪🏻
+ki trh tumhare sth rahunga And wish you again a very very happy Birthday 🎂🎈Keep smile on your face
+And Just enjoy your day and a whole life
+Bhole baba blessed yuhh...`;
+
+        let i = 0;
+
+        function typeText() {
+            if (i < msg.length) {
+                text.innerHTML += msg[i] === "\n" ? "<br>" : msg[i];
+                i++;
+                setTimeout(typeText, 35);
+            }
+        }
+
+        /* BALLOONS — GUARANTEED WORKING */
+        const icons = ["🎈", "🎈", "🎈"];
+
+        text.addEventListener("pointerdown", (e) => {
+            for (let b = 0; b < 8; b++) {
+                const bal = document.createElement("div");
+                bal.className = "balloon";
+                bal.textContent = icons[Math.floor(Math.random() * icons.length)];
+                bal.style.left = (Math.random() * 90 + 5) + "vw";
+                bal.style.animationDuration = (4 + Math.random() * 3) + "s";
+                document.body.appendChild(bal);
+                setTimeout(() => bal.remove(), 8000);
+            }
+        });
+    </script>
+
+</body>
+
+</html>
